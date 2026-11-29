@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { INTEGRACOES, OUTRAS } from '../../data/integracoes';
+
+const url = new URL('/integracoes/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': url,
+  url,
+  name: 'Integrações da Reveny',
+  inLanguage: 'pt-BR',
+  hasPart: INTEGRACOES.map((i) => ({ '@type': 'WebPage', name: i.titulo, url: new URL(`/integracoes/${i.slug}/`, Astro.site).href })),
+};
+---
+<Base
+  title="Integrações da Reveny | Nuvemshop, Klaviyo, Flowbiz e mais"
+  description="Veja como a Reveny se conecta às lojas virtuais e às ferramentas de envio que a sua agência já usa: Nuvemshop, Klaviyo, Flowbiz, Martz, Magazord e outras."
+  jsonLd={jsonLd}
+  image="/capas/home.png"
+>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Integrações</span>
+      <h1>A Reveny funciona com as plataformas que a sua agência já usa</h1>
+      <p class="lead">Da loja virtual vêm os produtos, as fotos e os preços. Para a ferramenta de envio vai o e-mail pronto, em rascunho. No meio, a Reveny cria a campanha com a cara de cada marca.</p>
+    </div>
+  </section>
+
+  <div class="post-list">
+    {INTEGRACOES.map((i) => (
+      <a class="post-card" href={`/integracoes/${i.slug}/`}>
+        <span class="eyebrow">{i.tipo}</span>
+        <h2>Reveny + {i.nome}</h2>
+        <p>{i.descricao}</p>
+        <div class="meta">Ver como funciona →</div>
+      </a>
+    ))}
+  </div>
+
+  <article class="article prose">
+    <h2>Também integradas</h2>
+    <ul>
+      {OUTRAS.integradas.map((o) => <li><strong>{o.nome}:</strong> {o.texto}</li>)}
+    </ul>
+    <h2>Em liberação</h2>
+    <p>{OUTRAS.emLiberacao.join(', ')}. Já estão construídas e entram para todos assim que passarem pelos testes com lojas reais.</p>
+    <p>Usa outra ferramenta de envio? A Reveny exporta o HTML do e-mail pronto, que funciona em qualquer plataforma. <a href="/?falar=1">Fale com o nosso time</a> para saber se a sua já está no plano.</p>
+  </article>
+</Base>

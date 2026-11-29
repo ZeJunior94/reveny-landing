@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { INTEGRACOES } from '../../data/integracoes';
+
+export function getStaticPaths() {
+  return INTEGRACOES.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const url = new URL(`/integracoes/${i.slug}/`, Astro.site).href;
+const outras = INTEGRACOES.filter((o) => o.slug !== i.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: i.titulo,
+      description: i.descricao,
+      inLanguage: 'pt-BR',
+      about: { '@type': 'SoftwareApplication', name: 'Reveny', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: 'https://www.reveny.com.br/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Reveny', item: 'https://www.reveny.com.br/' },
+        { '@type': 'ListItem', position: 2, name: 'Integrações', item: new URL('/integracoes/', Astro.site).href },
+        { '@type': 'ListItem', position: 3, name: i.nome, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: i.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+<Base title={i.titulo} description={i.descricao} jsonLd={jsonLd} image="/capas/home.png">
+  <section class="hero">
+    <div class="hero-inner">
+      <a href="/integracoes/" class="eyebrow" style="text-decoration:none">← Integrações · {i.tipo}</a>
+      <h1>{i.h1}</h1>
+      <p class="lead">{i.resposta}</p>
+      <div class="int-actions">
+        <a class="int-btn" href="https://app.reveny.com.br/">Criar conta grátis</a>
+        <a class="int-link" href="/?falar=1">Falar com o time →</a>
+      </div>
+    </div>
+  </section>
+
+  <article class="article prose">
+    <h2>O que a Reveny faz com a {i.nome}</h2>
+    <div class="int-grid">
+      {i.recursos.map((r) => (
+        <div class="int-card">
+          <h3>{r.titulo}</h3>
+          <p>{r.texto}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>Como conectar a {i.nome}</h2>
+    <ol>
+      {i.conectar.passos.map((p) => <li>{p}</li>)}
+    </ol>
+    {i.conectar.nota && <p><strong>Segurança:</strong> {i.conectar.nota}</p>}
+
+    <h2>Em qual plano funciona</h2>
+    <p>{i.plano} <a href="/#planos">Ver os planos</a>.</p>
+
+    <h2>Perguntas frequentes</h2>
+    {i.faq.map((f) => (
+      <>
+        <h3>{f.q}</h3>
+        <p>{f.a}</p>
+      </>
+    ))}
+
+    <h2>Outras integrações</h2>
+    <p>
+      {outras.map((o, n) => (
+        <>
+          <a href={`/integracoes/${o.slug}/`}>Reveny + {o.nome}</a>{n < outras.length - 1 ? ' · ' : ''}
+        </>
+      ))}
+      {' · '}<a href="/integracoes/">Ver todas as integrações</a>
+    </p>
+  </article>
+
+  <aside class="cta-box">
+    <div class="cta-inner">
+      <h2>Sua agência cuida de várias lojas?</h2>
+      <p>A Reveny cria as campanhas de e-mail com a cara de cada marca e deixa o rascunho pronto na ferramenta de envio do cliente. Você revisa e envia.</p>
+      <a href="/?falar=1">Fale com o nosso time →</a>
+    </div>
+  </aside>
+</Base>

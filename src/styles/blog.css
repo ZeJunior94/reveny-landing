@@ -140,3 +140,13 @@ img { max-width: 100%; }
 .author-box{margin-top:48px;padding:20px 24px;border-left:3px solid #0B80F5;background:rgba(11,128,245,.06);border-radius:0 10px 10px 0}
 .author-box strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;margin-bottom:4px}
 .author-box p{margin:0;font-size:15px;line-height:1.55;opacity:.8}
+
+/* páginas de integração */
+.int-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.int-btn{display:inline-block;background:#0B80F5;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}
+.int-btn:hover{background:#0A6ED6}
+.int-link{color:#6CB4FF;text-decoration:none;font-weight:500}
+.int-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 8px}
+.int-card{border:1px solid #DCE4EF;border-radius:12px;padding:18px 20px;background:#fff}
+.int-card h3{margin:0 0 6px;font-size:17px}
+.prose .int-card p{margin:0;font-size:15.5px;line-height:1.55}
