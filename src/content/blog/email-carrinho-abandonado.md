@@ -115,6 +115,8 @@ A sequência se repete em todos os clientes. O que muda de uma loja para outra �
 
 O caminho mais rápido é ter a estrutura dos 3 e-mails pronta e só trocar o conteúdo por marca. Na Reveny, o fluxo de **Carrinho abandonado** já vem com os três e-mails: a IA cria cada um com a cara da marca, você ajusta o tempo de espera de cada e-mail (em minutos ou dias) e o que mais precisar antes de levar para a ferramenta de envio. Veja como funciona com o [Klaviyo](/integracoes/klaviyo/) e a [Flowbiz](/integracoes/flowbiz/).
 
+A outra automação que toda loja precisa ter é a de boas-vindas: veja o [guia de e-mail de boas-vindas](/blog/email-de-boas-vindas/).
+
 ## Checklist rápido
 
 - [ ] Loja captura o e-mail antes do pagamento (cadastro, login ou início do checkout)
