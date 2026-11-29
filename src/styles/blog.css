@@ -135,3 +135,8 @@ img { max-width: 100%; }
 
 /* imagem de exemplo dentro do post (e-mail inteiro, vertical) */
 .prose p > img { display: block; width: 100%; max-width: 420px; height: auto; margin: 1.8rem auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(6,26,51,.10); }
+
+/* assinatura do autor no fim do post */
+.author-box{margin-top:48px;padding:20px 24px;border-left:3px solid #0B80F5;background:rgba(11,128,245,.06);border-radius:0 10px 10px 0}
+.author-box strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;margin-bottom:4px}
+.author-box p{margin:0;font-size:15px;line-height:1.55;opacity:.8}

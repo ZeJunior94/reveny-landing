@@ -11,6 +11,12 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+// autor de verdade nos posts (o Google e as IAs confiam mais em quem tem
+// experiência no assunto do que num texto assinado pela empresa)
+const AUTHOR = {
+  name: 'José Junior',
+  bio: 'Fundador da Reveny. Antes, foi gestor de tráfego pago, analista de CRM e CS de estratégia, atendendo mais de 160 contas de agências de e-mail marketing.',
+};
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -22,7 +28,13 @@ const jsonLd = {
   inLanguage: 'pt-BR',
   mainEntityOfPage: url,
   ...(post.data.cover && { image: new URL(post.data.cover, Astro.site).href }),
-  author: { '@type': 'Organization', name: 'Reveny', url: 'https://www.reveny.com.br/' },
+  author: {
+    '@type': 'Person',
+    name: AUTHOR.name,
+    jobTitle: 'Fundador da Reveny',
+    description: AUTHOR.bio,
+    worksFor: { '@type': 'Organization', name: 'Reveny', url: 'https://www.reveny.com.br/' },
+  },
   publisher: {
     '@type': 'Organization',
     name: 'Reveny',
@@ -36,13 +48,17 @@ const jsonLd = {
       <a href="/blog/" class="eyebrow" style="text-decoration:none">← Blog · {post.data.tag}</a>
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.description}</p>
-      <div class="meta">{formatDate(post.data.date)} · {readingTime(post)}</div>
+      <div class="meta">Por {AUTHOR.name} · {formatDate(post.data.date)} · {readingTime(post)}</div>
     </div>
   </section>
 
   <article class="article prose">
     {post.data.cover && <img class="cover" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630">}
     <Content />
+    <div class="author-box">
+      <strong>{AUTHOR.name}</strong>
+      <p>{AUTHOR.bio}</p>
+    </div>
   </article>
 
   <aside class="cta-box">

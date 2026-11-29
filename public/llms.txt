@@ -1,0 +1,39 @@
+# Reveny
+
+> A Reveny é uma plataforma brasileira de e-mail marketing com IA, feita para agências de CRM e para e-commerce. Ela cria campanhas de e-mail completas (banner, texto, produtos e botão) em minutos, com a identidade visual e o tom de voz de cada marca, e manda o rascunho para a ferramenta de envio da agência.
+
+## O que a Reveny faz
+
+- Lê o site da loja e monta o kit da marca: cores, fontes, logo e tom de voz.
+- A partir do link de um produto, de uma categoria ou de um pedido em texto, cria o e-mail inteiro: banner, texto, vitrine de produtos e botão.
+- Editor visual por blocos para ajustar tudo arrastando e soltando, com chat de IA dentro do editor.
+- Várias marcas numa mesma conta, cada uma com sua identidade, integrações e campanhas (feito para agências que atendem vários clientes).
+- Envia o rascunho direto para o Klaviyo ou a Flowbiz, ou exporta o HTML para qualquer outra ferramenta de envio.
+- Calendário de campanhas do mês, com link de aprovação para o cliente da agência.
+- Fluxos de automação (boas-vindas, carrinho abandonado).
+- Peça de WhatsApp junto com o e-mail.
+- MCP: a equipe pede a campanha no Claude e ela é criada na Reveny.
+
+## Integrações
+
+- Integradas: Flowbiz, Klaviyo, Martz, Nuvemshop, Magazord, Google Shopping.
+- Em liberação: Shopify, VTEX, Uappi, Wbuy, GA4.
+
+## Planos (valores em reais, por mês)
+
+- Gratuito: R$ 0. 1 marca, 3 e-mails e 100 créditos de IA por mês, sem cartão, com o selo "Feito com Reveny".
+- Core: R$ 547. Até 5 marcas, 60 e-mails e 1.500 créditos de IA por mês.
+- Pro: R$ 797. Até 10 marcas, 120 e-mails e 3.000 créditos de IA por mês.
+- Sob medida: para mais de 10 marcas ou mais de 120 e-mails por mês.
+- Sem fidelidade e sem multa de cancelamento.
+
+## Para quem é
+
+- Agências de CRM e e-mail marketing que cuidam de várias lojas e querem produzir mais sem aumentar a equipe.
+- Lojas virtuais que fazem o próprio e-mail marketing.
+
+## Links
+
+- [Site](https://www.reveny.com.br/): o que é, planos e perguntas frequentes
+- [Blog](https://www.reveny.com.br/blog/): guias de e-mail marketing para e-commerce e agências
+- [Criar conta grátis](https://app.reveny.com.br/)
