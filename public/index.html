@@ -660,10 +660,11 @@ img{max-width:100%}
         <select name="perfil" id="leadPerfil"><option value="Agência">Agência</option><option value="Time de marketing de e-commerce">Marketing de e-commerce</option></select>
       </label>
       <label><span class="lead-lbl" id="leadEmpresaLbl">Nome da agência</span><input name="empresa" autocomplete="organization" required maxlength="120"></label>
+      <label>CPF ou CNPJ <span>(opcional)</span><input name="documento" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Só números"></label>
       <label id="leadMarcasRow">Marcas que atende
         <select name="marcas"><option>1</option><option>2 a 5</option><option>6 a 10</option><option>11 ou mais</option></select>
       </label>
-      <label id="leadEspRow">Ferramenta de envio <span>(opcional)</span><input name="ferramenta" placeholder="Klaviyo, Flowbiz…" maxlength="60"></label>
+      <label id="leadEspRow" class="lead-full">Ferramenta de envio <span>(opcional)</span><input name="ferramenta" placeholder="Klaviyo, Flowbiz…" maxlength="60"></label>
       <label class="lead-full" id="leadMsgRow">O que você precisa? <span>(opcional)</span><textarea name="mensagem" rows="3" maxlength="1500"></textarea></label>
     </div>
     <input type="hidden" name="site">
@@ -793,7 +794,7 @@ function syncPerfil(){
   const loja=leadForm.perfil.value!=='Agência';
   $('leadEmpresaLbl').textContent=loja?'Nome da loja':'Nome da agência';
   $('leadMarcasRow').hidden=loja; leadForm.marcas.disabled=loja;
-  $('leadEspRow').classList.toggle('lead-full',loja);
+  $('leadEspRow').classList.toggle('lead-full',!loja);
 }
 leadForm.perfil.addEventListener('change',syncPerfil);
 function closeLead(){ if(leadDlg.close) leadDlg.close(); else leadDlg.removeAttribute('open'); }
@@ -811,6 +812,7 @@ leadForm.addEventListener('submit',async e=>{
   const dig=d.whatsapp.replace(/\D/g,''); if(dig.length<10||dig.length>13) return leadError('Confira o WhatsApp, com DDD.','whatsapp');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) return leadError('Confira o e-mail.','email');
   if(d.empresa.trim().length<2) return leadError(d.perfil==='Agência'?'Escreva o nome da agência.':'Escreva o nome da loja.','empresa');
+  const doc=(d.documento||'').replace(/\D/g,''); if(doc&&doc.length!==11&&doc.length!==14) return leadError('Confira o CPF (11 dígitos) ou CNPJ (14 dígitos).','documento');
   leadError('');
   const btn=$('leadSend'); btn.disabled=true; btn.textContent='Enviando…';
   try{
