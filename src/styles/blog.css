@@ -150,3 +150,9 @@ img { max-width: 100%; }
 .int-card{border:1px solid #DCE4EF;border-radius:12px;padding:18px 20px;background:#fff}
 .int-card h3{margin:0 0 6px;font-size:17px}
 .prose .int-card p{margin:0;font-size:15.5px;line-height:1.55}
+
+/* quadro do fim: conta grátis + contato */
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.cta-inner .cta-actions a.cta-ghost{background:transparent;padding-left:0;padding-right:0;color:#6CB4FF}
+.cta-inner .cta-actions a.cta-ghost:hover{background:transparent;color:#fff}
+.cta-note{margin:12px 0 0;font-size:13.5px;opacity:.7}

@@ -44,7 +44,7 @@ const jsonLd = {
       <h1>{i.h1}</h1>
       <p class="lead">{i.resposta}</p>
       <div class="int-actions">
-        <a class="int-btn" href="https://app.reveny.com.br/">Criar conta grátis</a>
+        <a class="int-btn" href="/?conta=1">Criar conta grátis</a>
         <a class="int-link" href="/?falar=1">Falar com o time →</a>
       </div>
     </div>
@@ -93,7 +93,11 @@ const jsonLd = {
     <div class="cta-inner">
       <h2>Sua agência cuida de várias lojas?</h2>
       <p>A Reveny cria as campanhas de e-mail com a cara de cada marca e deixa o rascunho pronto na ferramenta de envio do cliente. Você revisa e envia.</p>
-      <a href="/?falar=1">Fale com o nosso time →</a>
+      <div class="cta-actions">
+        <a href="/?conta=1">Criar conta grátis</a>
+        <a href="/?falar=1" class="cta-ghost">Fale com o nosso time →</a>
+      </div>
+      <p class="cta-note">Grátis, sem cartão: 3 e-mails por mês.</p>
     </div>
   </aside>
 </Base>

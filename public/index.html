@@ -656,16 +656,17 @@ img{max-width:100%}
       <label class="lead-full">Seu nome<input name="nome" autocomplete="name" required maxlength="100"></label>
       <label>WhatsApp com DDD<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" required maxlength="30"></label>
       <label>E-mail<input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160"></label>
-      <label>Agência ou empresa<input name="empresa" autocomplete="organization" required maxlength="120"></label>
       <label>Você é
-        <select name="perfil"><option>Agência</option><option>Loja online</option><option>Criador ou infoprodutor</option><option>Outro</option></select>
+        <select name="perfil" id="leadPerfil"><option value="Agência">Agência</option><option value="Time de marketing de e-commerce">Marketing de e-commerce</option></select>
       </label>
-      <label>Marcas que atende
+      <label><span class="lead-lbl" id="leadEmpresaLbl">Nome da agência</span><input name="empresa" autocomplete="organization" required maxlength="120"></label>
+      <label id="leadMarcasRow">Marcas que atende
         <select name="marcas"><option>1</option><option>2 a 5</option><option>6 a 10</option><option>11 ou mais</option></select>
       </label>
-      <label>Ferramenta de envio <span>(opcional)</span><input name="ferramenta" placeholder="Klaviyo, Flowbiz…" maxlength="60"></label>
-      <label class="lead-full">O que você precisa? <span>(opcional)</span><textarea name="mensagem" rows="3" maxlength="1500"></textarea></label>
+      <label id="leadEspRow">Ferramenta de envio <span>(opcional)</span><input name="ferramenta" placeholder="Klaviyo, Flowbiz…" maxlength="60"></label>
+      <label class="lead-full" id="leadMsgRow">O que você precisa? <span>(opcional)</span><textarea name="mensagem" rows="3" maxlength="1500"></textarea></label>
     </div>
+    <input type="hidden" name="site">
     <div class="lead-hp" aria-hidden="true"><label>Não preencha<input name="empresa_site" tabindex="-1" autocomplete="off"></label></div>
     <p class="lead-err" id="leadErr" role="alert" hidden></p>
     <button type="submit" class="btn btn-primary lead-send" id="leadSend">Enviar</button>
@@ -687,6 +688,7 @@ img{max-width:100%}
 .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .lead label{display:block;font-size:13.5px;font-weight:500;color:#1a2e40}
 .lead label span{font-weight:400;color:#7b8a99}
+.lead label span.lead-lbl{font-weight:500;color:#1a2e40}
 .lead-full{grid-column:1/-1}
 .lead input,.lead select,.lead textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d5dee6;border-radius:11px;background:#fff;font:inherit;font-size:16px;font-weight:400;color:#1a2e40;box-sizing:border-box}
 .lead textarea{resize:vertical;min-height:74px}
@@ -714,12 +716,13 @@ const WHATSAPP_NUMBER=''; // só dígitos, com 55 + DDD. Vazio = pedidos de prop
 function openExternal(url){ const w=window.open(url,'_blank','noopener'); if(!w) location.href=url; }
 
 document.documentElement.classList.add('js');
-// Pílula do site no topo: cria a conta grátis levando o site digitado
-// (plano Gratuito, desde 2026-11-23)
+// Pílula do site no topo: abre o formulário e, depois de enviado, segue pra
+// criar a conta grátis levando o site digitado (desde 2026-11-29 o formulário
+// vem antes da conta: todo cadastro vira lead no CRM de vendas)
 document.getElementById('heroSite').addEventListener('submit',e=>{
   e.preventDefault();
   const site=(e.target.site.value||'').trim().replace(/^https?:[/][/]/i,'');
-  location.href=site?SIGNUP_URL+'&site='+encodeURIComponent(site):SIGNUP_URL;
+  openLead('Criar conta grátis (topo)',false,'signup',site);
 });
 
 // Calculadora
@@ -763,16 +766,36 @@ calc();
 
 // Formulário de contato: lead no HQ e cartão no CRM de vendas
 const leadDlg=$('leadDialog'), leadForm=$('leadForm');
-let leadOpenedAt=0, leadOrigin='';
-function openLead(origin,withCalc){
+let leadOpenedAt=0, leadOrigin='', leadMode='contato';
+// modo 'signup': mesmo formulário, e ao enviar segue pro cadastro no app
+const LEAD_TEXT={
+  contato:{title:'Fale com o nosso time',sub:'Conte um pouco sobre você. A gente te chama no WhatsApp.',send:'Enviar'},
+  signup:{title:'Crie sua conta grátis',sub:'Conte um pouco sobre você e siga para criar a conta. Grátis, sem cartão.',send:'Continuar para criar a conta'},
+};
+function openLead(origin,withCalc,mode,site){
+  leadMode=mode==='signup'?'signup':'contato';
+  const tx=LEAD_TEXT[leadMode];
+  $('leadTitle').textContent=tx.title; leadForm.querySelector('.lead-sub').textContent=tx.sub; $('leadSend').textContent=tx.send;
+  $('leadMsgRow').hidden=leadMode==='signup';
+  leadForm.site.value=leadMode==='signup'?(site||''):'';
   leadOrigin=(origin||'').replace(/\s+/g,' ').trim().slice(0,80);
   leadForm.dataset.calc=withCalc&&last.e?`${last.b} marcas, ${last.e} e-mails por mês, ${brl(last.c)} por e-mail hoje`:'';
   if(withCalc&&last.b) leadForm.marcas.value=last.b<=1?'1':last.b<=5?'2 a 5':last.b<=10?'6 a 10':'11 ou mais';
   leadForm.hidden=false; $('leadOk').hidden=true; $('leadErr').hidden=true;
+  syncPerfil();
   leadOpenedAt=Date.now();
   if(leadDlg.showModal) leadDlg.showModal(); else leadDlg.setAttribute('open','');
   leadForm.nome.focus();
 }
+// Agência x time de e-commerce: muda o nome do campo e só a agência
+// responde quantas marcas atende
+function syncPerfil(){
+  const loja=leadForm.perfil.value!=='Agência';
+  $('leadEmpresaLbl').textContent=loja?'Nome da loja':'Nome da agência';
+  $('leadMarcasRow').hidden=loja; leadForm.marcas.disabled=loja;
+  $('leadEspRow').classList.toggle('lead-full',loja);
+}
+leadForm.perfil.addEventListener('change',syncPerfil);
 function closeLead(){ if(leadDlg.close) leadDlg.close(); else leadDlg.removeAttribute('open'); }
 $('leadClose').addEventListener('click',closeLead);
 $('leadDone').addEventListener('click',closeLead);
@@ -787,7 +810,7 @@ leadForm.addEventListener('submit',async e=>{
   if(d.nome.trim().length<2) return leadError('Escreva o seu nome.','nome');
   const dig=d.whatsapp.replace(/\D/g,''); if(dig.length<10||dig.length>13) return leadError('Confira o WhatsApp, com DDD.','whatsapp');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) return leadError('Confira o e-mail.','email');
-  if(d.empresa.trim().length<2) return leadError('Escreva o nome da empresa ou agência.','empresa');
+  if(d.empresa.trim().length<2) return leadError(d.perfil==='Agência'?'Escreva o nome da agência.':'Escreva o nome da loja.','empresa');
   leadError('');
   const btn=$('leadSend'); btn.disabled=true; btn.textContent='Enviando…';
   try{
@@ -795,18 +818,26 @@ leadForm.addEventListener('submit',async e=>{
     const r=await fetch(LEAD_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,origem:leadOrigin,pagina:document.referrer&&new URLSearchParams(location.search).has('falar')?document.referrer.split('?')[0]:location.pathname,utm,calculadora:leadForm.dataset.calc||'',tempo_ms:Date.now()-leadOpenedAt})});
     const out=await r.json().catch(()=>({}));
     if(!r.ok) return leadError(out.error||'Não consegui enviar agora. Tente de novo em instantes.',out.field);
+    if(leadMode==='signup'){
+      const site=(d.site||'').trim();
+      btn.textContent='Abrindo o cadastro…';
+      location.href=site?SIGNUP_URL+'&site='+encodeURIComponent(site):SIGNUP_URL;
+      return;
+    }
     $('leadName').textContent=d.nome.trim().split(/\s+/)[0];
     leadForm.reset(); leadForm.hidden=true; $('leadOk').hidden=false; $('leadDone').focus();
   }catch(err){ leadError('Sem conexão com o servidor. Confira a internet e tente de novo.'); }
-  finally{ btn.disabled=false; btn.textContent='Enviar'; }
+  finally{ if(!(leadMode==='signup'&&btn.textContent==='Abrindo o cadastro…')){ btn.disabled=false; btn.textContent=LEAD_TEXT[leadMode].send; } }
 });
-// link do blog: /?falar=1 já abre o formulário
-if(new URLSearchParams(location.search).has('falar')) openLead('Blog',false);
+// links do blog e das integrações: /?falar=1 abre o contato, /?conta=1 a conta grátis
+{ const q=new URLSearchParams(location.search);
+  if(q.has('conta')) openLead('Criar conta grátis (blog)',false,'signup');
+  else if(q.has('falar')) openLead('Blog',false); }
 
 // Botões: formulário de contato e pedido de proposta
 document.addEventListener('click',e=>{
   const signup=e.target.closest('[data-signup]');
-  if(signup){ e.preventDefault(); location.href=SIGNUP_URL; return; }
+  if(signup){ e.preventDefault(); openLead(signup.textContent+' (planos)',false,'signup'); return; }
   const demo=e.target.closest('[data-demo]');
   if(demo){ e.preventDefault(); openLead(demo.textContent,demo.id==='outCta'); return; }
   const prop=e.target.closest('[data-open-proposal]');
