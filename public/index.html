@@ -206,6 +206,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sim-col.after .sim-bar i{background:var(--blue)}
 .sim a{display:inline-block;margin-top:18px;font-weight:600;color:var(--blue);text-decoration:none}
 .sim a:hover{text-decoration:underline}
+/* app trabalhando (no lugar da simulação, 30/11/2026) */
+.sol-split{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center}
+@media (max-width:860px){.sol-split{grid-template-columns:1fr}}
+.demo{margin:0}
+.demo-win{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(6,26,51,.35)}
+.demo-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--tint);border-bottom:1px solid var(--line)}
+.demo-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.demo-bar span{margin-left:10px;font-size:12px;color:var(--muted)}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:1100/696;background:#fff}
+.demo figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center}
 
 /* RECURSOS */
 .features{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
@@ -444,21 +454,19 @@ img{max-width:100%}
 </section>
 
 <section class="band solution" id="solucao">
-  <div class="wrap split">
+  <div class="wrap split sol-split">
     <div>
       <div class="eyebrow">A solução</div>
       <h2 style="margin-top:14px">Produza mais, com uma fração do custo.</h2>
       <p class="lead" style="margin-top:20px">Descreva o que precisa e a Reveny entrega a campanha pronta: banner, texto, produtos e botão. Sua equipe ajusta no editor e envia.</p>
     </div>
-    <div class="sim">
-      <span class="sim-tag">Simulação</span>
-      <p class="sim-case">Agência com <b>10 marcas</b> e <b>120 e-mails por mês</b>, a R$ 40 por e-mail (design + copy).</p>
-      <div class="sim-compare">
-        <div class="sim-col"><small>Hoje</small><strong>R$ 4.800</strong><small>por mês</small><div class="sim-bar"><i style="width:100%"></i></div></div>
-        <div class="sim-col after"><small>Com a Reveny Pro</small><strong>R$ 797</strong><small>por mês</small><div class="sim-bar"><i style="width:16.6%"></i></div></div>
+    <figure class="demo">
+      <div class="demo-win">
+        <div class="demo-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.reveny.com.br</span></div>
+        <video id="demoVideo" src="/demo/reveny-criando.mp4" poster="/demo/reveny-criando.jpg" width="1100" height="696" autoplay muted loop playsinline preload="metadata" aria-label="A Reveny criando um e-mail de Black Friday: o pedido no chat e o e-mail montado com banner, texto e produtos da loja"></video>
       </div>
-      <a href="#calculadora">Calcule com os seus números →</a>
-    </div>
+      <figcaption>Gravação real do app: do pedido ao e-mail pronto (acelerada).</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -681,8 +689,8 @@ img{max-width:100%}
   </div>
 </dialog>
 <style>
-.lead{border:0;padding:0;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:20px;background:#fff;color:#1a2e40;box-shadow:0 40px 90px -30px rgba(6,26,51,.6);overflow:auto;font-family:'DM Sans',sans-serif;margin:auto}
-.lead::backdrop{background:rgba(6,26,51,.62)}
+dialog.lead{border:0;padding:0;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:20px;background:#fff;color:#1a2e40;box-shadow:0 40px 90px -30px rgba(6,26,51,.6);overflow:auto;font-family:'DM Sans',sans-serif;margin:auto}
+dialog.lead::backdrop{background:rgba(6,26,51,.62)}
 .lead form,.lead-ok{padding:30px 30px 26px}
 .lead h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;line-height:1.2;margin:0;color:#0B2545;letter-spacing:-.01em}
 .lead-sub{margin:6px 0 20px;color:#5a6b7d;font-size:15px}
@@ -725,6 +733,9 @@ document.getElementById('heroSite').addEventListener('submit',e=>{
   const site=(e.target.site.value||'').trim().replace(/^https?:[/][/]/i,'');
   openLead('Criar conta grátis (topo)',false,'signup',site);
 });
+
+// Vídeo do app: parado pra quem pede menos movimento
+{const v=document.getElementById('demoVideo');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}}
 
 // Calculadora
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
