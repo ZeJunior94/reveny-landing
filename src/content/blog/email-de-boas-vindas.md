@@ -3,6 +3,7 @@ title: "E-mail de boas-vindas para e-commerce: a sequência de 3 e-mails que lev
 description: "Como montar a automação de boas-vindas de uma loja virtual: quando enviar cada e-mail, o que escrever, como usar o cupom de primeira compra e os erros que fazem o novo cadastro esfriar."
 date: 2026-11-29T23:00:00Z
 tag: Automação
+checklist: true
 cover: /capas/email-de-boas-vindas.png
 coverAlt: "Linha do tempo da automação de boas-vindas com três e-mails: logo após o cadastro, 2 dias e 5 dias depois"
 ---

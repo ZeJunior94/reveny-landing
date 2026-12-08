@@ -15,8 +15,21 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 // experiência no assunto do que num texto assinado pela empresa)
 const AUTHOR = {
   name: 'José Junior',
-  bio: 'Fundador da Reveny. Antes, foi gestor de tráfego pago, analista de CRM e CS de estratégia, atendendo mais de 160 contas de agências de e-mail marketing.',
+  bio: 'Fundador da Reveny, Specialist CRM',
 };
+
+// checklist do fim do post (plano do blog, 08/12/2026): educa a conferir na
+// ferramenta de envio; os itens 7 e 8 são configuração do ESP, não da Reveny
+const CHECKLIST: [string, string][] = [
+  ['Assunto e pré-header juntos', 'Um diz o que tem dentro, o outro completa.'],
+  ['Um objetivo por e-mail', 'Uma oferta principal e um botão que se destaca.'],
+  ['Largura de 600 px', 'O padrão que abre bem em quase todo leitor de e-mail.'],
+  ['Feito para o celular', 'Botões grandes, texto legível e um teste antes de enviar.'],
+  ['Imagens leves, oferta em texto', 'Texto alternativo nas fotos, porque muita gente as bloqueia.'],
+  ['E-mail abaixo de 102 KB', 'Acima disso o Gmail corta o final da mensagem.'],
+  ['Domínio autenticado', 'SPF, DKIM e DMARC configurados para não cair no spam.'],
+  ['Lista limpa e descadastro visível', 'Protege a reputação de envio da loja.'],
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -55,6 +68,21 @@ const jsonLd = {
   <article class="article prose">
     {post.data.cover && <img class="cover" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630">}
     <Content />
+    {post.data.checklist && (
+      <section class="send-check" aria-labelledby="send-check-title">
+        <h2 id="send-check-title">Antes de enviar: confira estes 8 itens</h2>
+        <p class="send-check-intro">Abra a sua ferramenta de envio (<a href="/integracoes/flowbiz/">Flowbiz</a>, <a href="/integracoes/klaviyo/">Klaviyo</a> ou a que você usa) e confira um por um antes de disparar.</p>
+        <ol>
+          {CHECKLIST.map(([title, text]) => (
+            <li><strong>{title}</strong><span>{text}</span></li>
+          ))}
+        </ol>
+        <div class="send-check-cta">
+          <p>Falta o e-mail?</p>
+          <a href="/?conta=1">Crie sua conta grátis e gere com os seus produtos</a>
+        </div>
+      </section>
+    )}
     <div class="author-box">
       <strong>{AUTHOR.name}</strong>
       <p>{AUTHOR.bio}</p>

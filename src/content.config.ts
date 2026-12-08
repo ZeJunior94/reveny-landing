@@ -12,6 +12,8 @@ const blog = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().default(''),
     draft: z.boolean().default(false),
+    // checklist "Antes de enviar" no fim do post (posts que ensinam a montar um e-mail)
+    checklist: z.boolean().default(false),
   }),
 });
 

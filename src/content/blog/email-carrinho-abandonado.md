@@ -3,6 +3,7 @@ title: "E-mail de carrinho abandonado: a sequência de 3 e-mails que recupera ve
 description: "Como montar a automação de carrinho abandonado: quantos e-mails enviar, quanto tempo esperar entre eles, o que escrever em cada um, quando usar cupom e os erros que fazem a sequência perder venda."
 date: 2026-11-29T21:00:00Z
 tag: Automação
+checklist: true
 cover: /capas/email-carrinho-abandonado.png
 coverAlt: "Linha do tempo da automação de carrinho abandonado com três e-mails: de 5 a 15 minutos, 1 dia e 3 dias depois"
 ---
