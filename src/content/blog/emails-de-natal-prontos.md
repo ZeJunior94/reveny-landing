@@ -5,7 +5,6 @@ date: 2026-12-08T12:00:00Z
 tag: Natal
 cover: /capas/emails-de-natal-prontos.png
 coverAlt: "Lista dos 5 e-mails de Natal: guia de presentes, prazo de entrega, presente por perfil, kit pronto e vale-presente"
-checklist: true
 ---
 
 Todo ano é igual: a Black Friday acaba, você respira por dois dias e, quando vê, já é 10 de dezembro e o e-mail de Natal nem começou.
@@ -35,8 +34,6 @@ No e-mail, um banner curto com o tema e, embaixo, três ou quatro vitrines, uma 
 
 As faixas você ajusta pro seu público. Uma joalheria e uma loja de cosméticos não pensam nos mesmos valores.
 
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
-
 ## 2. O prazo de entrega
 
 Se você só tiver tempo pra um e-mail em dezembro, faça este.
@@ -51,8 +48,6 @@ A data vai no topo, grande, escrita em texto (não só dentro da imagem). Um cro
 Olha como ficou o de uma marca de perfumaria, feito na Reveny: data e cronômetro logo abaixo do banner, um kit em destaque e mais três opções de presente.
 
 ![E-mail de Natal da Spoiler criado na Reveny: banner "Presentes que chegam a tempo", faixa vermelha com cronômetro "Peça até 18/12 pro Natal", kit Dia e Noite em destaque e três kits de presente com preço e botão](/galeria/spoiler.jpg)
-
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
 
 ## 3. O presente por perfil
 
@@ -69,8 +64,6 @@ Este de uma marca de óculos, também feito na Reveny, junta o prazo de entrega 
 
 ![E-mail de Natal da NJR Eyewear criado na Reveny: banner "O presente que chega no Natal", cronômetro "Pedidos até 18/12 pra chegar no Natal", modelo em destaque e vitrine "Mais presentes desejados"](/galeria/njr.jpg)
 
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
-
 ## 4. O kit pronto
 
 Tem cliente que entra no site, olha tudo e sai sem comprar. Não é falta de vontade. É que escolher presente cansa.
@@ -84,8 +77,6 @@ Mostre dois ou três kits, cada um com a foto de tudo junto, o que vem dentro e 
 
 Sua loja não tem kit? Sugira duas peças que combinam: o perfume com o creme da mesma linha, a camisa com a bermuda. Já ajuda.
 
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
-
 ## 5. O vale-presente de última hora
 
 Passou a data-limite, acabou o Natal da loja? Não precisa.
@@ -98,8 +89,6 @@ Ainda dá pra vender **vale-presente**, que chega por e-mail na hora, e **retira
 Coloque o vale em destaque, com os valores que dá pra escolher, e explique em uma linha como funciona: chega na hora e a pessoa escolhe o que quiser depois. Se tiver retirada, coloque endereço e horário.
 
 Só um cuidado: depois da data-limite, nenhum e-mail pode dizer que "chega no Natal". Promessa de prazo que não se cumpre vira reclamação no dia 26.
-
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
 
 ## Como fica o seu dezembro
 

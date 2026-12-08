@@ -5,7 +5,6 @@ date: 2026-12-15T12:00:00Z
 tag: Natal
 cover: /capas/email-ainda-da-tempo-natal.png
 coverAlt: "Linha do tempo da última semana antes do Natal com três e-mails: último dia de pedido, entrega rápida e vale-presente"
-checklist: true
 draft: true
 ---
 
@@ -36,8 +35,6 @@ A data e o horário vão no topo, em texto, bem grandes. Um cronômetro ajuda a 
 
 Embaixo, os seus presentes mais vendidos. Nada de lançamento. Nesta semana, o cliente quer o que é seguro, o que todo mundo já comprou e gostou. Feche com o que a loja oferece de verdade: frete grátis, troca depois do Natal, parcelamento.
 
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
-
 ## 2. Perdeu o prazo? Ainda tem jeito
 
 Esse só existe se a sua loja tiver entrega rápida ou ponto físico. Se não tiver, pode pular direto pro vale-presente.
@@ -56,8 +53,6 @@ Se for retirada na loja:
 
 No topo, a opção, a data-limite e quanto custa, se custar. Depois, só os produtos que dá pra pedir desse jeito. Se a retirada é numa loja só, diga qual, com endereço e horário.
 
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
-
 ## 3. O vale-presente que chega na hora
 
 Acabaram todos os prazos de entrega. Mas ainda tem gente sem presente, e essa gente vai comprar alguma coisa em algum lugar.
@@ -72,8 +67,6 @@ Mande entre 22 e 24 de dezembro, pra quem ainda não comprou no mês.
 O vale vai em destaque, com os valores e um botão. Embaixo, como funciona, em três passos curtos: escolha o valor, receba no e-mail, encaminhe ou imprima. E até quando dá pra usar, no site, na loja ou nos dois.
 
 Sua loja não vende vale-presente? Fica a dica pro ano que vem. Por agora, é melhor não mandar e-mail nenhum do que prometer uma entrega que não vai chegar.
-
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar este e-mail com os seus produtos</a>
 
 ## A semana, dia a dia
 

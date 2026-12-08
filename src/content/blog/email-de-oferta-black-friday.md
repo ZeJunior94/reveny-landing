@@ -3,7 +3,6 @@ title: "E-mail de oferta da Black Friday: como montar, parte por parte (com exem
 description: "As 8 partes de um e-mail de oferta de Black Friday, do assunto ao rodapé, explicadas com um e-mail real que a Casa das Cercas mandou para quem já tinha comprado na loja. E os erros que mais derrubam o clique."
 date: 2026-11-22T20:30:00Z
 tag: Black Friday
-checklist: true
 cover: /capas/email-de-oferta-black-friday.png
 coverAlt: "E-mail de Black Friday dividido em 8 partes numeradas: assunto, menu, banner, abertura, vitrine, condição extra, prova social e garantias"
 ---

@@ -5,7 +5,6 @@ date: 2026-12-17T12:00:00Z
 tag: Natal
 cover: /capas/erros-email-de-natal.png
 coverAlt: "Comparação entre um assunto de e-mail de Natal genérico e a versão corrigida com prazo de entrega"
-checklist: true
 draft: true
 ---
 
@@ -28,8 +27,6 @@ Quem compra presente tem três perguntas na cabeça: quanto custa, pra quem é e
 | "Confira nossas ofertas" | "Último dia pra receber antes do Natal" |
 
 E aproveite o pré-header pra completar o assunto, não pra repetir.
-
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar um e-mail de Natal com os seus produtos</a>
 
 ## Erro 2: esconder o prazo de entrega
 
@@ -62,8 +59,6 @@ Se você nunca separou a sua base, o [guia de segmentação da Black Friday](/bl
 Só que muita gente abre o e-mail com as imagens bloqueadas e vê um quadrado vazio. Uma imagem só tem um link só, então o cliente clica no produto que gostou e cai na home. E e-mail pesado, que é só imagem, demora a abrir no celular e tem mais chance de cair no spam.
 
 O jeito certo é montar o e-mail em partes: o banner como imagem, e o título, a oferta, o prazo e os preços em texto, com um botão pra cada produto. Explicamos cada parte na [anatomia de um e-mail que vende](/blog/anatomia-email-que-vende/).
-
-<a class="post-cta" href="/?conta=1">Criar conta grátis e gerar um e-mail de Natal com os seus produtos</a>
 
 ## Erro 5: mandar e-mail todo dia até o dia 24
 
