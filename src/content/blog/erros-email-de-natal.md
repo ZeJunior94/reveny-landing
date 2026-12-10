@@ -1,11 +1,11 @@
 ---
 title: "5 erros que mandam seu e-mail de Natal para o lixo"
 description: "Em dezembro, seu e-mail disputa espaço com o de todas as lojas em que o cliente já se cadastrou. Os 5 erros que fazem ele perder essa disputa, e como corrigir cada um."
-date: 2026-12-17T12:00:00Z
+date: 2026-12-10T12:00:00Z
 tag: Natal
 cover: /capas/erros-email-de-natal.png
 coverAlt: "Comparação entre um assunto de e-mail de Natal genérico e a versão corrigida com prazo de entrega"
-draft: true
+draft: false
 ---
 
 Abra a sua caixa de entrada pessoal em dezembro. Conte quantos e-mails de loja chegaram hoje.

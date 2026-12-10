@@ -1,11 +1,11 @@
 ---
 title: "\"Ainda dá tempo\": 3 e-mails para a última semana antes do Natal"
 description: "Na última semana antes do Natal, ninguém quer descobrir produto novo. Quer saber o que ainda chega a tempo. Os 3 e-mails que respondem isso: último dia de entrega, entrega rápida ou retirada e vale-presente."
-date: 2026-12-15T12:00:00Z
+date: 2026-12-10T12:00:00Z
 tag: Natal
 cover: /capas/email-ainda-da-tempo-natal.png
 coverAlt: "Linha do tempo da última semana antes do Natal com três e-mails: último dia de pedido, entrega rápida e vale-presente"
-draft: true
+draft: false
 ---
 
 Tem um cliente que só aparece nesta semana. Ele sabia que o Natal vinha, viu seus e-mails de dezembro, gostou de umas coisas e deixou pra depois.
