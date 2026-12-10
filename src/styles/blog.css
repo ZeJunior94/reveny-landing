@@ -137,9 +137,22 @@ img { max-width: 100%; }
 .prose p > img { display: block; width: 100%; max-width: 420px; height: auto; margin: 1.8rem auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(6,26,51,.10); }
 
 /* assinatura do autor no fim do post */
-.author-box{margin-top:48px;padding:20px 24px;border-left:3px solid #0B80F5;background:rgba(11,128,245,.06);border-radius:0 10px 10px 0}
-.author-box strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;margin-bottom:4px}
-.author-box p{margin:0;font-size:15px;line-height:1.55;opacity:.8}
+/* cartão do autor no estilo LinkedIn (capa + foto sobreposta + botão) */
+.author-card{margin-top:48px;border:1px solid #DCE4EF;border-radius:14px;overflow:hidden;background:#fff;color:#0B2545}
+.author-cover{height:76px;background:linear-gradient(120deg,#061A33 0%,#0B2545 55%,#0D3F7A 100%);display:flex;align-items:center;justify-content:flex-end;padding:0 22px}
+.author-cover span{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:15px;color:#fff;opacity:.9;letter-spacing:-.2px}
+.author-body{display:flex;align-items:flex-start;gap:16px;padding:0 22px 20px;flex-wrap:wrap}
+.author-photo,.prose .author-photo{width:88px;height:88px;border-radius:50%;border:4px solid #fff;margin:-36px 0 0;object-fit:cover;background:#DCE4EF;flex:none;box-shadow:0 2px 8px rgba(6,26,51,.12)}
+.author-info{flex:1;min-width:200px;padding-top:10px}
+.author-label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
+.author-info strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;line-height:1.3}
+.author-info strong a{color:inherit;text-decoration:none}
+.author-info strong a:hover{text-decoration:underline}
+.prose .author-info p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.prose .author-info .author-sub{font-size:14px;opacity:.65}
+.author-follow{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1.5px solid #0A66C2;color:#0A66C2;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.author-follow:hover{background:rgba(10,102,194,.08)}
+.author-follow .in{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#0A66C2;color:#fff;font:700 12px/1 Arial,sans-serif}
 
 /* páginas de integração */
 .int-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}

@@ -14,8 +14,12 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 // autor de verdade nos posts (o Google e as IAs confiam mais em quem tem
 // experiência no assunto do que num texto assinado pela empresa)
 const AUTHOR = {
-  name: 'José Junior',
+  name: 'José Júnior',
   bio: 'Fundador da Reveny, Specialist CRM',
+  // cartão no estilo LinkedIn (10/12/2026): título do LinkedIn sem a Nannylog
+  headline: 'Fundador da Reveny. Crie e-mails a partir de uma URL.',
+  sub: 'Especialista em CRM e e-commerce',
+  photo: '/autor/jose-junior.jpg',
   linkedin: 'https://www.linkedin.com/in/jos%C3%A9-j%C3%BAnior94/',
 };
 
@@ -48,6 +52,7 @@ const jsonLd = {
     jobTitle: 'Fundador da Reveny',
     description: AUTHOR.bio,
     sameAs: [AUTHOR.linkedin],
+    image: new URL(AUTHOR.photo, Astro.site).href,
     worksFor: { '@type': 'Organization', name: 'Reveny', url: 'https://www.reveny.com.br/', sameAs: ['https://www.linkedin.com/company/reveny-ai/', 'https://www.instagram.com/reveny.ia/'] },
   },
   publisher: {
@@ -82,9 +87,18 @@ const jsonLd = {
         </ol>
       </section>
     )}
-    <div class="author-box">
-      <strong><a href={AUTHOR.linkedin} target="_blank" rel="noopener author">{AUTHOR.name}</a></strong>
-      <p>{AUTHOR.bio}</p>
+    <div class="author-card">
+      <div class="author-cover"><span>A gente cria, você envia.</span></div>
+      <div class="author-body">
+        <img class="author-photo" src={AUTHOR.photo} alt={`Foto de ${AUTHOR.name}`} width="88" height="88" loading="lazy">
+        <div class="author-info">
+          <span class="author-label">Escrito por</span>
+          <strong><a href={AUTHOR.linkedin} target="_blank" rel="noopener author">{AUTHOR.name}</a></strong>
+          <p class="author-headline">{AUTHOR.headline}</p>
+          <p class="author-sub">{AUTHOR.sub}</p>
+        </div>
+        <a class="author-follow" href={AUTHOR.linkedin} target="_blank" rel="noopener author"><span class="in" aria-hidden="true">in</span>Ver no LinkedIn</a>
+      </div>
     </div>
   </article>
 
