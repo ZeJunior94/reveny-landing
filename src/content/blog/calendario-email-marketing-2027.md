@@ -1,6 +1,6 @@
 ---
-title: "Calendário de e-mail marketing 2027: todas as datas do varejo, mês a mês"
-description: "As datas comerciais de 2027 com o dia da semana, quando começar cada campanha e o que enviar. Carnaval, Páscoa, Dia das Mães, Dia dos Pais, Black Friday, Natal e as datas de nicho, num calendário só para planejar o ano."
+title: "Calendário de marketing 2027: as datas do varejo, mês a mês"
+description: "Carnaval 9/2, Dia das Mães 9/5, Black Friday 26/11: todas as datas comerciais de 2027 com o dia da semana, quando começar cada campanha de e-mail e o que enviar."
 date: 2026-11-29T23:30:00Z
 tag: Calendário
 cover: /capas/calendario-email-marketing-2027.png

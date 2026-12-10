@@ -1,6 +1,6 @@
 ---
-title: "E-mail de boas-vindas para e-commerce: a sequência de 3 e-mails que leva à primeira compra"
-description: "Como montar a automação de boas-vindas de uma loja virtual: quando enviar cada e-mail, o que escrever, como usar o cupom de primeira compra e os erros que fazem o novo cadastro esfriar."
+title: "E-mail de boas-vindas: 3 e-mails que levam à 1ª compra"
+description: "O que escrever em cada e-mail de boas-vindas da sua loja, quando enviar e como usar o cupom de primeira compra. Passo a passo com exemplos e um checklist pronto."
 date: 2026-11-29T23:00:00Z
 tag: Automação
 cover: /capas/email-de-boas-vindas.png
