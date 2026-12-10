@@ -87,6 +87,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hx-tag i{width:8px;height:8px;border-radius:50%;background:#0B80F5;box-shadow:0 0 0 4px rgba(11,128,245,.18);flex:none}
 .hx h1{font-weight:800;letter-spacing:-.035em;color:var(--hx-ink);font-size:clamp(40px,4.4vw,62px);line-height:1.05;margin:24px 0 20px;max-width:14ch;text-wrap:initial}
 .hx h1 em{font-style:normal;color:#0B80F5}
+/* 10/12/2026: primeira dobra azul-marinho (cor do logo); o vídeo tem o mesmo fundo #0B2545 */
+.hx-azul{background:#0B2545}
+.hx-azul h1{color:#fff}
+.hx-azul h1 em{color:#6CB4FF}
+.hx-azul .hx-sub{color:rgba(255,255,255,.78)}
+.hx-azul .hx-hint{color:rgba(255,255,255,.62)}
+.hx-azul .hx-hint a{color:#fff}
+.hx-azul .hx-proof{border-top-color:rgba(255,255,255,.14)}
+.hx-azul .hx-proof p{color:rgba(255,255,255,.62)}
+.hx-azul .hx-pill{border-color:transparent;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.hx-azul .hx-ghost{border-color:transparent}
 .hx-sub{font-size:18.5px;line-height:1.55;color:var(--hx-gray);max-width:50ch}
 .hx-pill{margin-top:32px;max-width:560px;display:flex;align-items:center;gap:8px;border-radius:999px;background:#fff;padding:6px 6px 6px 20px;
   box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18);border:1px solid var(--hx-ring);transition:box-shadow .15s,border-color .15s}
@@ -396,7 +407,7 @@ img{max-width:100%}
 
 <main id="topo">
 <div class="hx">
-<section class="hx-fold">
+<section class="hx-fold hx-azul">
   <div class="wrap">
     <div class="hx-copy">
       <span class="hx-tag"><i></i>E-mail marketing com IA para lojas virtuais</span>
@@ -420,7 +431,7 @@ img{max-width:100%}
 
     <div class="hx-panel">
       <!-- 10/12/2026: a Reveny trabalhando (pedido → passos → e-mail), no lugar do mosaico + cartão "Lido do site da marca". Gerado em reveny-criativos (composição HeroLoop). -->
-      <video class="hx-video" src="/demo/hero-reveny.mp4" poster="/demo/hero-reveny.jpg" width="1000" height="1040" autoplay muted loop playsinline preload="auto" aria-label="A Reveny trabalhando: o pedido de um e-mail de lançamento com a foto de um vestido, os passos sendo marcados e o e-mail da marca Lírio pronto, com o aviso de rascunho enviado"></video>
+      <video class="hx-video" src="/demo/hero-reveny-azul.mp4" poster="/demo/hero-reveny-azul.jpg" width="1000" height="1040" autoplay muted loop playsinline preload="auto" aria-label="A Reveny trabalhando: o pedido de um e-mail de lançamento com a foto de um vestido, os passos sendo marcados e o e-mail da marca Lírio pronto, com o aviso de rascunho enviado"></video>
     </div>
   </div>
 </section>
