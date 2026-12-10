@@ -276,6 +276,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .feat .ic svg{width:22px;height:22px}
 .feat h3{font-size:22px;font-weight:700}
 .feat p{color:var(--muted);margin-top:4px}
+.feat-hi .ic{background:var(--blue);color:#fff}
+.feat-hi h3{color:var(--blue)}
 .esp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .esp span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--surface)}
 
@@ -285,6 +287,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .capacity p{color:var(--on-navy-muted);font-size:19px}
 .cap-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cap-list div{border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:16px;font-weight:600}
+.case-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--blue-soft);font-size:18px;line-height:1.5;color:#fff}
+.case-quote cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--on-navy-muted)}
+.case-link{display:inline-block;margin-top:18px;color:var(--blue-soft);font-weight:600;text-decoration:none}
+.case-link:hover{text-decoration:underline}
 .cap-list div small{display:block;font-weight:400;font-size:13.5px;color:var(--on-navy-muted);margin-top:2px}
 @media (max-width:860px){.capacity .wrap{grid-template-columns:1fr}}
 
@@ -367,6 +373,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .closing h2{font-size:clamp(34px,5vw,56px);max-width:18ch;margin:0 auto}
 .closing .sig{font:600 22px var(--f-display);color:var(--blue-soft);margin-top:18px;letter-spacing:.02em}
 .closing .btn{margin-top:30px}
+.closing-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-ghost-navy{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-ghost-navy:hover{border-color:#fff}
 footer{background:var(--navy-0);color:var(--on-navy-muted);font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:28px}
 footer img{height:20px;width:auto}
@@ -411,7 +420,7 @@ img{max-width:100%}
       <a href="#planos">Planos</a>
       <a href="#faq">Dúvidas</a>
       <a href="/blog/">Blog</a>
-      <a class="hx-navcta" href="#" data-demo>Fale com nosso time</a>
+      <a class="hx-navcta" href="#" data-demo>Falar com o time</a>
     </nav>
   </div>
 </header>
@@ -427,7 +436,7 @@ img{max-width:100%}
       <form class="hx-pill" id="heroSite" aria-label="Criar conta grátis">
         <span class="proto">https://</span>
         <input type="text" name="site" placeholder="sualoja.com.br" autocomplete="off" inputmode="url" aria-label="Site da sua loja">
-        <button type="submit"><span class="long">Começar grátis</span><span class="short">Começar</span>
+        <button type="submit"><span class="long">Criar conta grátis</span><span class="short">Criar conta</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="hx-under">
@@ -537,8 +546,8 @@ img{max-width:100%}
 <section class="band">
   <div class="wrap">
     <div class="eyebrow">Recursos</div>
-    <h2 style="margin-top:14px">Tudo o que sua loja precisa</h2>
-    <p class="lead" style="margin-top:14px">E quando quiser mexer, é só arrastar o bloco e mudar o texto. Sem código.</p>
+    <h2 style="margin-top:14px">Mande mais e-mail sem contratar ninguém.</h2>
+    <p class="lead" style="margin-top:14px">A Reveny faz o trabalho pesado: planeja, escreve, desenha e monta. Quando quiser mexer, é só arrastar o bloco e mudar o texto. Sem código.</p>
     <div class="feat-split">
     <figure class="demo">
       <div class="demo-win">
@@ -548,11 +557,11 @@ img{max-width:100%}
       <figcaption>Gravação real do editor: arrastar, editar e pronto (acelerada).</figcaption>
     </figure>
     <div class="feat-list">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><div><h3>IA que cria de verdade</h3><p>Estrutura, texto e banners em um só fluxo.</p></div></div>
+      <div class="feat feat-hi"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="7" height="13" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 11h0M17.5 8h0M17.5 12h0"/></svg></div><div><h3>O calendário do mês, pronto</h3><p>A Reveny olha o seu catálogo e as datas do mês, sugere as campanhas e monta o calendário. Você manda o link para aprovação e ela cria os e-mails.</p></div></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div><div><h3>A cara da sua marca</h3><p>A Reveny lê o seu site e aplica cores, fontes e tom de voz. Você não começa do zero.</p></div></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="6" rx="1.5"/><rect x="3" y="12" width="8" height="9" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/></svg></div><div><h3>Editor visual, controle total</h3><p>A IA faz o trabalho pesado. Você ajusta tudo, arrastando e soltando.</p></div></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="7" height="13" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 11h0M17.5 8h0M17.5 12h0"/></svg></div><div><h3>Sabe o que vender</h3><p>Puxa o catálogo da loja, sugere campanhas e monta o calendário do mês.</p></div></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></div><div><h3>Pronto para o seu envio</h3><p>Rascunho direto na Flowbiz e na Klaviyo, ou exporte o HTML para a ferramenta que você já usa.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></svg></div><div><h3>Pronto para o seu envio</h3><p>Rascunho direto no Klaviyo e na Flowbiz, ou exporte o HTML para a ferramenta que você já usa.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Automações prontas</h3><p>Boas-vindas e carrinho abandonado já montados, no padrão da sua marca. Nos planos pagos.</p></div></div>
     </div>
     </div>
   </div>
@@ -609,17 +618,21 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band capacity">
+<section class="band capacity" id="case">
+  <!-- 10/12/2026: prova real no lugar dos 4 itens genéricos; números do case publicado no blog -->
   <div class="wrap">
     <div>
-      <div class="eyebrow" style="color:var(--blue-soft)">Mais e-mail, menos custo</div>
-      <h2 style="margin-top:14px">Mande mais e-mail sem contratar ninguém.</h2>
+      <div class="eyebrow" style="color:var(--blue-soft)">Case Casa das Cercas</div>
+      <h2 style="margin-top:14px">34 e-mails de Black Friday em um dia.</h2>
+      <p style="margin-top:16px">A Casa das Cercas montou um modelo com a IA da Reveny. A partir dele, o analista de marketing criou um e-mail para cada público da loja, sem esperar designer.</p>
+      <blockquote class="case-quote">"Foi uma mão na roda. Se não fosse a plataforma, eu estava ferrado."<cite>Analista de marketing da Casa das Cercas</cite></blockquote>
+      <a class="case-link" href="/blog/case-casa-das-cercas/">Ler o case completo →</a>
     </div>
     <div class="cap-list">
-      <div>Mais campanhas<small>no mesmo tempo</small></div>
-      <div>Menos custo<small>sem designer nem freela</small></div>
-      <div>Mais frequência<small>e-mail toda semana</small></div>
-      <div>Mais tempo<small>pra cuidar da loja</small></div>
+      <div>34 e-mails<small>criados em um único dia</small></div>
+      <div>11 em 29 minutos<small>menos de 3 minutos cada</small></div>
+      <div>1 pessoa<small>sem fila com o design</small></div>
+      <div>1 e-mail por público<small>segmentação de verdade</small></div>
     </div>
   </div>
 </section>
@@ -714,7 +727,7 @@ img{max-width:100%}
   <div class="wrap">
     <h2>Deixe os e-mails com a Reveny. Cuide da sua loja.</h2>
     <p class="sig">Seu time de e-mail, sem contratar ninguém.</p>
-    <a class="btn btn-primary" href="#" data-demo>Quero conhecer a Reveny</a>
+    <div class="closing-actions"><a class="btn btn-primary" href="#" data-signup>Criar conta grátis</a><a class="btn btn-ghost-navy" href="#" data-demo>Falar com o time</a></div>
   </div>
 </section>
 </main>
@@ -906,7 +919,7 @@ leadForm.addEventListener('submit',async e=>{
 // Botões: formulário de contato e pedido de proposta
 document.addEventListener('click',e=>{
   const signup=e.target.closest('[data-signup]');
-  if(signup){ e.preventDefault(); openLead(signup.textContent+' (planos)',false,'signup'); return; }
+  if(signup){ e.preventDefault(); openLead(signup.textContent+' ('+((signup.closest('section')||{}).id||'final')+')',false,'signup'); return; }
   const demo=e.target.closest('[data-demo]');
   if(demo){ e.preventDefault(); openLead(demo.textContent,demo.id==='pkCta'); if(demo.dataset.perfil){ leadForm.perfil.value=demo.dataset.perfil; syncPerfil(); } return; }
   const prop=e.target.closest('[data-open-proposal]');
