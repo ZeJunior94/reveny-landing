@@ -16,6 +16,7 @@ const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 const AUTHOR = {
   name: 'José Junior',
   bio: 'Fundador da Reveny, Specialist CRM',
+  linkedin: 'https://www.linkedin.com/in/jos%C3%A9-j%C3%BAnior94/',
 };
 
 // checklist do fim do post (plano do blog, 08/12/2026): educa a conferir na
@@ -46,11 +47,13 @@ const jsonLd = {
     name: AUTHOR.name,
     jobTitle: 'Fundador da Reveny',
     description: AUTHOR.bio,
-    worksFor: { '@type': 'Organization', name: 'Reveny', url: 'https://www.reveny.com.br/' },
+    sameAs: [AUTHOR.linkedin],
+    worksFor: { '@type': 'Organization', name: 'Reveny', url: 'https://www.reveny.com.br/', sameAs: ['https://www.linkedin.com/company/reveny-ai/'] },
   },
   publisher: {
     '@type': 'Organization',
     name: 'Reveny',
+    sameAs: ['https://www.linkedin.com/company/reveny-ai/'],
     logo: { '@type': 'ImageObject', url: new URL('/logo.png', Astro.site).href },
   },
 };
@@ -80,7 +83,7 @@ const jsonLd = {
       </section>
     )}
     <div class="author-box">
-      <strong>{AUTHOR.name}</strong>
+      <strong><a href={AUTHOR.linkedin} target="_blank" rel="noopener author">{AUTHOR.name}</a></strong>
       <p>{AUTHOR.bio}</p>
     </div>
   </article>
