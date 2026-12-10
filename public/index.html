@@ -110,6 +110,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hx-proof ul{display:flex;gap:8px;list-style:none;flex-wrap:wrap;margin:0;padding:0}
 .hx-proof li{font:700 12.5px/1 var(--f-display);color:#0D3F7A;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--hx-ring)}
 
+.hx-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:var(--hx-panel)}
 .hx-panel{position:relative;height:min(720px,calc(100vh - 140px));min-height:560px;border-radius:28px;background:var(--hx-panel);border:1px solid var(--hx-ring);overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
 .hx-mosaic{position:absolute;inset:0;display:flex;justify-content:center;gap:var(--hx-gap);transform:rotate(-4deg) scale(1.1)}
 .hx-col{display:flex;flex-direction:column;gap:var(--hx-gap);will-change:transform}
@@ -168,7 +169,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .hx-under{margin-top:14px;gap:12px}
   .hx-ghost{height:42px;font-size:14px}
   .hx-proof{margin-top:26px;gap:10px}
-  .hx-panel{height:560px;border-radius:22px}
+  .hx-panel{height:auto;aspect-ratio:1000/1040;border-radius:22px}
   .hx-mosaic{transform:rotate(-4deg) scale(1.08)}
   .hx-col:nth-child(2){margin-top:-80px}
   .hx-claim{padding:0 20px 22px}
@@ -416,56 +417,9 @@ img{max-width:100%}
       </div>
     </div>
 
-    <div class="hx-panel" aria-label="E-mails reais criados pela Reveny">
-      <div class="hx-mosaic" aria-hidden="true">
-        <div class="hx-col">
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/fake-lirio.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/dako.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/fake-lirio.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/dako.jpg" alt=""></div>
-        </div>
-        <div class="hx-col">
-          <div class="hx-tile"><img src="hero/njr.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/bebidas.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/njr.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/bebidas.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt=""></div>
-        </div>
-        <div class="hx-col">
-          <div class="hx-tile"><img src="hero/dako.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/fake-lirio.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt="E-mail criado na Reveny"></div>
-          <div class="hx-tile"><img src="hero/dako.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/njr-astro.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/fake-lirio.jpg" alt=""></div>
-          <div class="hx-tile"><img src="hero/spoiler.jpg" alt=""></div>
-        </div>
-      </div>
-      <div class="hx-fade"></div>
-      <div class="hx-chip">
-        <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-        <span>Rascunho enviado<small>pronto para revisar e disparar</small></span>
-      </div>
-      <div class="hx-card">
-        <h4><i></i>Lido do site da marca</h4>
-        <div class="hx-site">Lírio · moda feminina</div>
-        <div class="hx-rows">
-          <div class="hx-row"><span class="k">Cores</span><span class="hx-sw"><b style="background:#1E1B18"></b><b style="background:#B8936A"></b><b style="background:#EFE7DC"></b><b style="background:#fff"></b></span></div>
-          <div class="hx-row"><span class="k">Fonte</span><span class="hx-t">A do site</span></div>
-          <div class="hx-row"><span class="k">Botão</span><span class="hx-t btn-like">Comprar agora</span></div>
-          <div class="hx-row"><span class="k">Catálogo</span><span class="hx-t">Produtos e preços</span></div>
-        </div>
-        <div class="hx-done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B80F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 7"/></svg>Banner, texto e vitrine montados</div>
-      </div>
-      <div class="hx-claim"><p>Cada e-mail com a cara da sua marca. <em>Do pedido à ferramenta de envio, num lugar só.</em></p></div>
+    <div class="hx-panel">
+      <!-- 10/12/2026: a Reveny trabalhando (pedido → passos → e-mail), no lugar do mosaico + cartão "Lido do site da marca". Gerado em reveny-criativos (composição HeroLoop). -->
+      <video class="hx-video" src="/demo/hero-reveny.mp4" poster="/demo/hero-reveny.jpg" width="1000" height="1040" autoplay muted loop playsinline preload="auto" aria-label="A Reveny trabalhando: o pedido de um e-mail de lançamento com a foto de um vestido, os passos sendo marcados e o e-mail da marca Lírio pronto, com o aviso de rascunho enviado"></video>
     </div>
   </div>
 </section>
