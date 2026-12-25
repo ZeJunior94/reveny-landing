@@ -37,6 +37,10 @@ const CONTATO_URL = '/?falar=1'; // abre o formulário de contato da home
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <!-- Vercel Web Analytics (visitas, sem cookies) -->
+  <script is:inline>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+    // clique em Criar conta / Falar com o time no blog e nas integrações (25/12/2026)
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/?conta"],a[href^="/?falar"]');if(!a)return;
+      window.va('event',{name:a.getAttribute('href').indexOf('conta')>-1?'Clique criar conta':'Clique falar com o time',data:{pagina:location.pathname}});});</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
